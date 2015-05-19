@@ -73,7 +73,7 @@ Follow these steps when the $WINRM4J_DIR/pom.xml's version has suffix `-SNAPSHOT
 Execute the following:
 
 ```
-mvn -Dgpg.passphrase="<your passphrase>" -DdeployTo=sonatype -DskipTests clean install deploy
+mvn -Dgpg.passphrase="<your passphrase>" -DdeployTo=sonatype -DskipTests -PRelease clean install deploy
 ```
 
 
@@ -93,7 +93,7 @@ git push -u upstream $RELEASE_VERSION
 #### Deploy to Sonatype, and Close the repo.
 
 ```
-mvn -Dgpg.passphrase="<your passphrase>" -DdeployTo=sonatype -DskipTests clean install deploy
+mvn -Dgpg.passphrase="<your passphrase>" -DdeployTo=sonatype -DskipTests -PRelease clean install deploy
 ```
 
 * Go to [oss.sonatype.org ... #stagingRepositories](https://oss.sonatype.org/index.html#stagingRepositories) (again, need credentials)
