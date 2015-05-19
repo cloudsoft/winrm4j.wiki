@@ -1,7 +1,5 @@
 _note: instructions are based on https://brooklyn.incubator.apache.org/v/0.7.0-M1/dev/tips/release.html_
 
-winrm4j is released under the Apache 2 license, to maven central.
-
 winrm4j is published to two locations:
 
 * Sonatype, for snapshots and for staging releases
