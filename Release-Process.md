@@ -54,8 +54,8 @@ The code snippets below use the following variables:
 export WINRM4J_DIR=/path/to/winrm4j
 export SNAPSHOT_VERSION=0.1.0-SNAPSHOT
 export RELEASE_VERSION=0.1.0
-export RELEASE_BRANCH_NAME=0.1.x
-export NEXT_RELEASE_BRANCH_SNAPSHOT_VERSION=0.1.1-SNAPSHOT
+export MAINTENANCE_BRANCH_NAME=0.1.x
+export NEXT_MAINTENANCE_BRANCH_SNAPSHOT_VERSION=0.1.1-SNAPSHOT
 export NEXT_MASTER_SNAPSHOT_VERSION=0.2.0-SNAPSHOT
 ```
 
@@ -79,10 +79,22 @@ mvn -Dgpg.passphrase="<your passphrase>" -DdeployTo=sonatype -DskipTests -PRelea
 
 ### Deploy (Milestone) Release
 
+#### Create a Maintenance Branch
+
+Create a branch for maintenance releases (e.g. `0.1.x`):
+
+```
+cd $WINRM4J_DIR
+git checkout $RELEASE_VERSION
+git checkout -b $MAINTENANCE_BRANCH_NAME
+git push -u upstream $MAINTENANCE_BRANCH_NAME
+```
+
 #### Prepare a Release Branch
 
 ```
 cd $WINRM4J_DIR
+git checkout $MAINTENANCE_BRANCH_NAME
 git checkout -b $RELEASE_VERSION
 # manually change the version
 vi pom.xml
@@ -110,16 +122,15 @@ mvn -Dgpg.passphrase="<your passphrase>" -DdeployTo=sonatype -DskipTests -PRelea
 
 #### Bump version numbers
 
-Create a branch for maintenance releases (e.g. `0.1.x`):
+Update snapshot release on maintenance branch:
 
 ```
 cd $WINRM4J_DIR
-git checkout $RELEASE_VERSION
-git checkout -b $RELEASE_BRANCH_NAME
-# manually change the pom version to $NEXT_RELEASE_BRANCH_SNAPSHOT_VERSION
+git checkout $MAINTENANCE_BRANCH_NAME
+# manually change the pom version to $NEXT_MAINTENANCE_BRANCH_SNAPSHOT_VERSION
 vi pom.xml
-git commit -a -m "Changed version to $NEXT_RELEASE_BRANCH_SNAPSHOT_VERSION"
-git push -u upstream $RELEASE_BRANCH_NAME
+git commit -a -m "Changed version to $NEXT_MAINTENANCE_BRANCH_SNAPSHOT_VERSION"
+git push -u upstream $MAINTENANCE_BRANCH_NAME
 ```
 
 Increment the version number in master:
