@@ -72,9 +72,9 @@ Follow these steps when the $WINRM4J_DIR/pom.xml's version has suffix `-SNAPSHOT
 
 Execute the following:
 
-{% highlight bash %}
+```
 mvn -Dgpg.passphrase="<your passphrase>" -DdeployTo=sonatype -DskipTests clean install deploy
-{% endhighlight %}
+```
 
 
 ### Deploy (Milestone) Release
