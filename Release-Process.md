@@ -85,7 +85,7 @@ Create a branch for maintenance releases (e.g. `0.1.x`):
 
 ```
 cd $WINRM4J_DIR
-git checkout $RELEASE_VERSION
+git checkout master
 git checkout -b $MAINTENANCE_BRANCH_NAME
 git push -u upstream $MAINTENANCE_BRANCH_NAME
 ```
