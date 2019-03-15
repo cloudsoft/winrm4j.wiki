@@ -41,7 +41,7 @@ Your .m2/settings.xml must be configured with the right credentials for Sonatype
                 </server>
         ...
         </servers>
-You must be configured to sign artifacts using PGP.
+You must be configured to sign artifacts using GPG.
 
 If this is the first time you have used Sonatype, the [Sonatype - Maven Usage Guide](https://docs.sonatype.org/display/Repository/Sonatype+OSS+Maven+Repository+Usage+Guide) is required reading.  
 
