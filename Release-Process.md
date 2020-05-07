@@ -57,6 +57,8 @@ export RELEASE_VERSION=0.1.0
 export MAINTENANCE_BRANCH_NAME=0.1.x
 export NEXT_MAINTENANCE_BRANCH_SNAPSHOT_VERSION=0.1.1-SNAPSHOT
 export NEXT_MASTER_SNAPSHOT_VERSION=0.2.0-SNAPSHOT
+
+export GPG_TTY=$(tty)
 ```
 
 It assumes that git is configured with `upstream`, and that direct access to winrm4j is permitted:
