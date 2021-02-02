@@ -43,7 +43,12 @@ Your .m2/settings.xml must be configured with the right credentials for Sonatype
         </servers>
 You must be configured to sign artifacts using GPG.
 
-If this is the first time you have used Sonatype, the [Sonatype - Maven Usage Guide](https://docs.sonatype.org/display/Repository/Sonatype+OSS+Maven+Repository+Usage+Guide) is required reading.  
+If this is the first time you have used Sonatype, you will need to create an account and request access. 
+
+1) Create a new account at [Sonatype](https://issues.sonatype.org/secure/Signup!default.jspa)
+2) Raise a new ticket on the Sonatype Jira requesting access. See [here](https://issues.sonatype.org/browse/OSSRH-61977) for an example
+
+The [Sonatype - Maven Usage Guide](https://docs.sonatype.org/display/Repository/Sonatype+OSS+Maven+Repository+Usage+Guide) covers this in more details, but is geared towards new projects, not access to existing ones. You will need to get an existing project member (e.g. Alex Heneveld, Aled Sage, Martin Harris, or Duncan Grant) to approve the request
 
 
 ## Releasing
