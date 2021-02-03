@@ -178,6 +178,6 @@ Remember to check out the master branch (or feature branch) before making change
 git checkout master
 ```
 
-Create a release on github:
+#### Create a release on github:
 
 On the [github repo tags page](https://github.com/cloudsoft/winrm4j/tags), select the tag for your new release, click on the ellipsis (...) icon and select "Create release". Enter the release details and click "Publish release"
