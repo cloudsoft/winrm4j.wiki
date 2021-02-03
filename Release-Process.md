@@ -117,7 +117,18 @@ mvn -Dgpg.passphrase="<your passphrase>" -DdeployTo=sonatype -DskipTests -PRelea
 
 * Go to [oss.sonatype.org ... #stagingRepositories](https://oss.sonatype.org/index.html#stagingRepositories) (again, need credentials)
 * 'Close' the repo
-* Test the closed repo; you'll want to add the staging repo to the pom of the downstream project.
+* To test the closed repo, you'll need to add the staging repo to the pom of the downstream project. This can be useful if there are multiple people testing a downstream project prior to the release of WinRM4j
+* * In Sonatype, select the repo, copy the URL from the summary tab, and add something like the following to the `project` section of your downstream `pom.xml`. NOTE: This is a temporary staging repo, and should be deleted once WinRM4j is published
+
+```
+<repositories>
+  <repository>
+    <id>sonatype-temp</id>
+    <url>https://oss.sonatype.org/content/repositories/iocloudsoft-1067</url>
+  </repository>
+<repositories>
+```
+    If you are testing on the machine you used to build WinRM4j, the artifacts will be in your local `.m2` repository and should be deleted: `rm -rf ~/.m2/repository/io/cloudsoft/windows/*/$RELEASE_VERSION/`  
 
 
 #### Deploy to Maven Central
