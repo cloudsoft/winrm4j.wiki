@@ -121,7 +121,7 @@ mvn -Dgpg.passphrase="<your passphrase>" -DdeployTo=sonatype -DskipTests -PRelea
 * Go to [oss.sonatype.org ... #stagingRepositories](https://oss.sonatype.org/index.html#stagingRepositories) (again, need credentials)
 * 'Close' the repo
 * To test the closed repo, you'll need to add the staging repo to the pom of the downstream project. This can be useful if there are multiple people testing a downstream project prior to the release of WinRM4j
-* * In Sonatype, select the repo, copy the URL from the summary tab, and add something like the following to the `project` section of your downstream `pom.xml`. NOTE: This is a temporary staging repo, and should be deleted once WinRM4j is published
+  * In Sonatype, select the repo, copy the URL from the summary tab, and add something like the following to the `project` section of your downstream `pom.xml`. NOTE: This is a temporary staging repo, and should be deleted once WinRM4j is published
 
 ```
 <repositories>
