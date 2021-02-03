@@ -131,7 +131,8 @@ mvn -Dgpg.passphrase="<your passphrase>" -DdeployTo=sonatype -DskipTests -PRelea
   </repository>
 <repositories>
 ```
-    If you are testing on the machine you used to build WinRM4j, the artifacts will be in your local `.m2` repository and should be deleted: `rm -rf ~/.m2/repository/io/cloudsoft/windows/*/$RELEASE_VERSION/`  
+
+  * If you are testing on the machine you used to build WinRM4j, the artifacts will be in your local `.m2` repository and should be deleted: `rm -rf ~/.m2/repository/io/cloudsoft/windows/*/$RELEASE_VERSION/`  
 
 
 #### Deploy to Maven Central
@@ -148,8 +149,7 @@ Update snapshot release on maintenance branch:
 ```
 cd $WINRM4J_DIR
 git checkout $MAINTENANCE_BRANCH_NAME
-# manually change the pom version to $NEXT_MAINTENANCE_BRANCH_SNAPSHOT_VERSION
-vi pom.xml
+/path/to/change-version.sh $VERSION_MARKER $SNAPSHOT_VERSION $NEXT_MAINTENANCE_BRANCH_SNAPSHOT_VERSION
 git commit -a -m "Changed version to $NEXT_MAINTENANCE_BRANCH_SNAPSHOT_VERSION"
 git push -u upstream $MAINTENANCE_BRANCH_NAME
 ```
@@ -158,9 +158,8 @@ Increment the version number in master:
 
 ```
 cd $WINRM4J_DIR
-git checkout $MASTER
-# manually change the pom version to $NEXT_MASTER_SNAPSHOT_VERSION
-vi pom.xml
+git checkout master
+/path/to/change-version.sh $VERSION_MARKER $SNAPSHOT_VERSION $NEXT_MASTER_SNAPSHOT_VERSION
 git commit -a -m "Changed version to $NEXT_MASTER_SNAPSHOT_VERSION"
 git push
 ```
