@@ -62,6 +62,7 @@ export RELEASE_VERSION=0.1.0
 export MAINTENANCE_BRANCH_NAME=0.1.x
 export NEXT_MAINTENANCE_BRANCH_SNAPSHOT_VERSION=0.1.1-SNAPSHOT
 export NEXT_MASTER_SNAPSHOT_VERSION=0.2.0-SNAPSHOT
+export VERSION_MARKER=WINRM4J
 
 export GPG_TTY=$(tty)
 ```
@@ -99,12 +100,14 @@ git push -u upstream $MAINTENANCE_BRANCH_NAME
 
 #### Prepare a Release Branch
 
+As the version number exists in multiple places, to change the version number you should use the Apache Brooklyn [change-version.sh](https://github.com/apache/brooklyn-dist/blob/master/release/change-version.sh) script
+
 ```
 cd $WINRM4J_DIR
 git checkout $MAINTENANCE_BRANCH_NAME
 git checkout -b $RELEASE_VERSION
-# manually change the version
-vi pom.xml
+/path/to/change-version.sh $VERSION_MARKER $SNAPSHOT_VERSION $RELEASE_VERSION
+git status && git diff # Check that this is sensible
 git commit -a -m "Changed version to $RELEASE_VERSION"
 git push -u upstream $RELEASE_VERSION
 ```
