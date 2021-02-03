@@ -163,3 +163,17 @@ git checkout master
 git commit -a -m "Changed version to $NEXT_MASTER_SNAPSHOT_VERSION"
 git push
 ```
+
+Create a tag for the newly created version:
+
+```
+git checkout $RELEASE_VERSION
+git tag -a $RELEASE_VERSION -m "Release "$RELEASE_VERSION
+git push upstream --tags 
+```
+
+Remember to check out the master branch (or feature branch) before making changes:
+
+```
+git checkout master
+```
